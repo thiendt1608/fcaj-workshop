@@ -8,6 +8,8 @@ pre: " <b> 5.10. </b> "
 
 #### 5.10.1 Demo
 
+**Video demo:** [demo.mp4 trên Google Drive](https://drive.google.com/file/d/1LqFof3vr4xUeyGN2_QK-jv6sJrC5pUKM/view?usp=sharing) (bot chạy trên stack `dev`).
+
 Demo đi theo luồng đã kiểm ở 5.6:
 
 1. Gửi một tin nhắn văn bản nghi lừa đảo cho bot và nhận kết luận kèm các dấu hiệu cảnh báo.
@@ -48,7 +50,7 @@ Nguồn: bài blog nháp của team `thien/bai-viet-aws/bai-viet-lambda-init-10s
 
 ##### 2. Cold start cộng dồn qua các function
 
-Một tin nhắn đi qua ba function. Trên đường cold, worker (Java 21, init p50 2,21 s) phải chờ `ai` (init p50 6,24 s); lần worker gọi `ai` chậm nhất đo được là 12,3 s. Pull request #185 (đang mở) thêm `scripts/warmup.py`, gọi ba function bằng event no-op. Lần chạy cold đo được webhook 3,9–4,1 s, `worker:live` 2,4–2,8 s, `ai:live` 8,8–9,0 s; lần chạy thứ hai mất 0,2 s và không có INIT.
+Một tin nhắn đi qua ba function. Trên đường cold, worker (Java 21, init p50 2,21 s) phải chờ `ai` (init p50 6,24 s); lần worker gọi `ai` chậm nhất đo được là 12,3 s. Pull request #185 (đã merge) thêm `scripts/warmup.py`, gọi ba function bằng event no-op. Lần chạy cold đo được webhook 3,9–4,1 s, `worker:live` 2,4–2,8 s, `ai:live` 8,8–9,0 s; lần chạy thứ hai mất 0,2 s và không có INIT.
 
 ##### 3. Docker 29 đẩy image Lambda không nhận
 

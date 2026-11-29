@@ -8,6 +8,8 @@ pre: " <b> 5.10. </b> "
 
 #### 5.10.1 Demo
 
+**Demo video:** [demo.mp4 on Google Drive](https://drive.google.com/file/d/1LqFof3vr4xUeyGN2_QK-jv6sJrC5pUKM/view?usp=sharing) (the bot running on the `dev` stack).
+
 The demo follows the flow tested in 5.6:
 
 1. Send a suspected scam text message to the bot and receive the verdict with its warning signs.
@@ -48,7 +50,7 @@ Source: team blog draft `thien/bai-viet-aws/bai-viet-lambda-init-10s.md` and `do
 
 ##### 2. Cold starts add up across functions
 
-A message passes through three functions. On a cold path the worker (Java 21, init p50 2.21 s) waits for `ai` (init p50 6.24 s); the slowest worker-to-`ai` call measured was 12.3 s. Pull request #185 (still open) adds `scripts/warmup.py`, which invokes the three functions with no-op events. On a cold run it measured webhook 3.9–4.1 s, `worker:live` 2.4–2.8 s and `ai:live` 8.8–9.0 s; a second run took 0.2 s with no INIT.
+A message passes through three functions. On a cold path the worker (Java 21, init p50 2.21 s) waits for `ai` (init p50 6.24 s); the slowest worker-to-`ai` call measured was 12.3 s. Pull request #185 (merged) adds `scripts/warmup.py`, which invokes the three functions with no-op events. On a cold run it measured webhook 3.9–4.1 s, `worker:live` 2.4–2.8 s and `ai:live` 8.8–9.0 s; a second run took 0.2 s with no INIT.
 
 ##### 3. Docker 29 pushes an image Lambda does not accept
 
