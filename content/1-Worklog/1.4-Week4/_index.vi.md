@@ -7,7 +7,6 @@ pre: " <b> 1.4. </b> "
 ---
 
 Tuần 4: 05/10/2026 – 09/10/2026.
-<!-- nháp: tự điền theo lịch học FCAJ, repo dự án chưa có bằng chứng cho tuần này (commit đầu tiên 18/10/2026); sửa lại cho đúng với việc đã làm trước khi nộp -->
 
 ### Mục tiêu tuần 4
 

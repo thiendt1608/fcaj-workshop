@@ -106,7 +106,7 @@ Lệnh này đặt các lệnh trong menu Telegram: `/batdau`, `/huongdan`, `/ca
 4. Bot trả lời ngay bằng một tin bắt đầu bằng "⏳". Vài giây sau, chính tin đó được sửa thành kết quả: mức rủi ro, kịch bản lừa đảo khớp, lý do và việc cần làm ngay.
 5. Gửi ảnh chụp màn hình một tin đáng ngờ để thử OCR. Ảnh đầu tiên sau khi deploy sẽ chậm hơn vì function `ai` phải tải model từ S3.
 
-![Bot test của nhóm sau /start: tin chào kèm chính sách dữ liệu, hai nút ✅ Tôi đồng ý / ❌ Không đồng ý, bấm đồng ý thì bot xác nhận](/images/5-Workshop/5.5/telegram-consent.jpg)
+![Bot test của nhóm sau /start: tin chào kèm chính sách dữ liệu, hai nút ✅ Tôi đồng ý / ❌ Không đồng ý, bấm đồng ý thì bot xác nhận. Ảnh chụp trước khi đổi chữ trên nút; bản hiện tại là ✅ Đồng ý / Không đồng ý](/images/5-Workshop/5.5/telegram-consent.jpg)
 ![Gửi tin chữ tự soạn: bot trả ngay tin ⏳ Cháu đang kiểm tra…](/images/5-Workshop/5.5/telegram-text-pending.jpg)
 
 ![Vài giây sau tin ⏳ được sửa thành kết quả. Lúc chụp (25/11/2026) bot test đang ở chế độ bảo trì nên chỉ trả 🟡 BOT CHƯA CHẮC CHẮN kèm dấu hiệu cơ bản; khi LLM bật thì kết quả đầy đủ như ảnh kiểm tra ảnh bên dưới](/images/5-Workshop/5.5/telegram-text-result.jpg)

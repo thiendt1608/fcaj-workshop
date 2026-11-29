@@ -154,7 +154,7 @@ Bản thân webhook được kiểm tra ở 5.5, sau khi bot token và webhook s
 | Hiện tượng | Nguyên nhân và cách xử lý |
 |---|---|
 | Deploy lỗi ở `POLICY_SHA256` / không tìm thấy tham số | Bỏ qua bước 3 hoặc tạo ở Region khác. Tạo `/askfirst/dev/config/policy_sha256` ở `ap-southeast-1` rồi deploy lại. |
-| Stack rơi vào `ROLLBACK_COMPLETE` sau lần deploy đầu | CloudFormation không cho cập nhật stack này. Chạy `sam delete --stack-name askfirst-dev`, sửa nguyên nhân, rồi deploy lại. |
+| Stack rơi vào `ROLLBACK_COMPLETE` sau lần deploy đầu | CloudFormation không cho cập nhật stack này. Chạy `sam delete --stack-name askfirst-dev --region ap-southeast-1`, sửa nguyên nhân, rồi deploy lại. |
 | `S3 Bucket already exists` | Tên bucket là duy nhất toàn cầu; tên có chứa account ID nên hãy kiểm tra đang deploy đúng tài khoản (`aws sts get-caller-identity`). |
 | `AccessDenied` ở các action IAM | Danh tính deploy thiếu quyền trong 5.2. |
 

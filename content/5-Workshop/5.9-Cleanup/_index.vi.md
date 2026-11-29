@@ -24,7 +24,7 @@ export AWS_REGION=ap-southeast-1
 Để Telegram ngừng gửi update vào Function URL trước khi xoá function:
 
 ```bash
-python scripts/set_webhook.py --delete   # đọc TELEGRAM_BOT_TOKEN từ biến môi trường hoặc .env
+python3 scripts/set_webhook.py --delete   # đọc TELEGRAM_BOT_TOKEN từ biến môi trường hoặc .env
 ```
 
 Kiểm tra: script in ra kết quả `deleteWebhook` thành công, và `getWebhookInfo` của bot trả về `url` rỗng.
@@ -80,7 +80,7 @@ aws iam delete-role-policy --role-name <AI_LAMBDA_ROLE> --policy-name assume-bed
 Rồi xoá stack:
 
 ```bash
-sam delete --stack-name askfirst-$STAGE
+sam delete --stack-name askfirst-$STAGE --region "$AWS_REGION"
 ```
 
 Gõ `y` khi SAM hỏi xác nhận xoá stack và artifact. Lệnh này xoá các Lambda `webhook`, `worker`, `worker-dlq`, `ai`, bảng DynamoDB, hai hàng đợi SQS, bucket, alarm, các SSM parameter do stack tạo, và artifact deploy của stack trong bucket `aws-sam-cli-managed-default`.
@@ -118,7 +118,7 @@ Kiểm tra thêm:
 
 #### Bước 7: Dọn ngoài tài khoản team
 
-PR #186 không có các mục này.
+Hướng dẫn trong `infra/README.md` không có các mục này.
 
 - **Role Bedrock cross-account** (chỉ khi bạn làm theo `infra/README.md`, mục 8.4). Chạy bằng profile của tài khoản có Bedrock, không phải tài khoản team:
 

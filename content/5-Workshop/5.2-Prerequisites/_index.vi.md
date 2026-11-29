@@ -18,7 +18,7 @@ Bạn cần một tài khoản AWS có quyền tạo IAM role. Nên dùng **tài
 | `ap-southeast-2` (Sydney) | Chỉ model Amazon Bedrock và Guardrail (`bedrock_region` trong `ai/config/models.yaml`). SAM không deploy gì ở đây. |
 
 {{% notice tip %}}
-Tạo **AWS Budgets** trước khi bắt đầu. Team đặt cảnh báo ở các mức 10, 25 và 50 USD (Billing and Cost Management → Budgets → Create budget).
+Tạo **AWS Budgets** trước khi bắt đầu. Team đặt cảnh báo ở các mức 10, 25, 40 và 50 USD (Billing and Cost Management → Budgets → Create budget).
 {{% /notice %}}
 
 ![Budget Monthly 50 USD của tài khoản team với 4 cảnh báo khi chi phí thực vượt 10, 25, 40 (80%) và 50 USD (100%)](/images/5-Workshop/5.2/budgets-alerts.jpg)
@@ -52,9 +52,9 @@ Nhận về JSON có trường `output.message` nghĩa là gọi được model.
 
 Repo dự án chưa có sẵn một policy deploy hoàn chỉnh. `infra/README.md` (§8.2) liệt kê các nhóm quyền tối thiểu cho stack SAM:
 
-- **CloudFormation:** `cloudformation:*` trên stack `askfirst-dev`.
+- **CloudFormation:** `cloudformation:*` trên các stack `askfirst-dev`, `askfirst-github-oidc` (5.4) và `aws-sam-cli-managed-default` (SAM tự tạo).
 - **Lambda:** `lambda:CreateFunction`, `lambda:DeleteFunction`, `lambda:UpdateFunction*`, `lambda:AddPermission`, `lambda:CreateFunctionUrlConfig`, `lambda:GetFunctionUrlConfig`.
-- **IAM:** `iam:CreateRole`, `iam:DeleteRole`, `iam:GetRole`, `iam:AttachRolePolicy`, `iam:DetachRolePolicy`, `iam:PutRolePolicy`, `iam:DeleteRolePolicy`, `iam:PassRole` (trên các role SAM tạo cho function).
+- **IAM:** `iam:CreateRole`, `iam:DeleteRole`, `iam:GetRole`, `iam:AttachRolePolicy`, `iam:DetachRolePolicy`, `iam:PutRolePolicy`, `iam:DeleteRolePolicy`, `iam:PassRole` (trên các role SAM tạo cho function và role `askfirst-github-ai-image` của stack OIDC).
 - **DynamoDB:** `dynamodb:CreateTable`, `dynamodb:DeleteTable`, `dynamodb:DescribeTable`, `dynamodb:UpdateTimeToLive`, `dynamodb:UpdateContinuousBackups`.
 - **SQS:** `sqs:CreateQueue`, `sqs:DeleteQueue`, `sqs:GetQueueAttributes`, `sqs:SetQueueAttributes`.
 - **S3:** `s3:CreateBucket`, `s3:DeleteBucket`, `s3:PutBucketPublicAccessBlock`, `s3:PutEncryptionConfiguration`, `s3:PutLifecycleConfiguration`, `s3:PutObject`, `s3:DeleteObject`.

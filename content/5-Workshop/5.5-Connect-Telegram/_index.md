@@ -106,7 +106,7 @@ This sets the Telegram menu commands `/batdau`, `/huongdan`, `/caidat`, `/nguoit
 4. The bot answers at once with a message starting with "⏳". A few seconds later the same message is edited into the result: risk level, the matching scam scenario, the reasons, and what to do now.
 5. Send a screenshot of a suspicious message to test OCR. The first image after a deploy is slower because the `ai` function downloads its models from S3.
 
-![The team's test bot after /start: welcome message with the data policy, two buttons ✅ Tôi đồng ý / ❌ Không đồng ý; after tapping agree the bot confirms](/images/5-Workshop/5.5/telegram-consent.jpg)
+![The team's test bot after /start: welcome message with the data policy, two buttons ✅ Tôi đồng ý / ❌ Không đồng ý; after tapping agree the bot confirms. Captured before the button text changed; the current buttons read ✅ Đồng ý / Không đồng ý](/images/5-Workshop/5.5/telegram-consent.jpg)
 ![Sending a self-written text: the bot immediately replies with ⏳ Cháu đang kiểm tra… (checking)](/images/5-Workshop/5.5/telegram-text-pending.jpg)
 
 ![A few seconds later the ⏳ message is edited into the result. At capture time (25/11/2026) the test bot was in maintenance mode, so it only returned 🟡 BOT CHƯA CHẮC CHẮN (not sure) with basic signals; with the LLM on, the result is as detailed as the image check below](/images/5-Workshop/5.5/telegram-text-result.jpg)

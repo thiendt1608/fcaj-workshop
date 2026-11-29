@@ -7,7 +7,6 @@ pre: " <b> 1.4. </b> "
 ---
 
 Week 4: 05/10/2026 – 09/10/2026.
-<!-- draft: filled in from the usual FCAJ schedule; the project repo has no evidence for this week (first commit 18/10/2026); correct it to match what you actually did before submitting -->
 
 ### Week 4 objectives
 

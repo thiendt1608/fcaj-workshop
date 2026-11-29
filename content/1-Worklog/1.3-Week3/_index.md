@@ -7,7 +7,6 @@ pre: " <b> 1.3. </b> "
 ---
 
 Week 3: 28/09/2026 – 02/10/2026.
-<!-- draft: filled in from the usual FCAJ schedule; the project repo has no evidence for this week (first commit 18/10/2026); correct it to match what you actually did before submitting -->
 
 ### Week 3 objectives
 

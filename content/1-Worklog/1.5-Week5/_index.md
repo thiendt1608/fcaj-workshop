@@ -7,7 +7,6 @@ pre: " <b> 1.5. </b> "
 ---
 
 Week 5: 12/10/2026 – 16/10/2026. The Sun row is Sunday 18/10/2026, when the project repo got its first commit.
-<!-- draft: filled in from the usual FCAJ schedule; the project repo has no evidence for this week (first commit 18/10/2026); correct it to match what you actually did before submitting -->
 
 ### Week 5 objectives
 

@@ -160,15 +160,15 @@ Giả định tải: **3.000 lượt kiểm tra/tháng**, văn bản và ảnh, 
 - Mỗi lượt kiểm tra, chỉ tính token LLM: ≈ 0,000792 USD (≈ 20 đồng), thấp hơn nhiều so với mục tiêu 0,005 USD.
 - Con số 2.250 lượt gọi LLM giả định 25% lượt được trả lời bằng fast path của luật hoặc cache. Tỉ lệ này **chưa kiểm chứng**, vì bộ eval gần như toàn tin lừa đảo và tin khó. Nếu mọi lượt đều gọi LLM thì Bedrock ≈ 2,7 USD/tháng.
 
-**Đối chiếu với số thật** (kiểm ngày 25/11/2026 trên tài khoản dev của nhóm, đều là API miễn phí)
+**Đối chiếu với số thật** (kiểm ngày 25/11/2026, kiểm lại ngày 29/11/2026 bằng Cost Explorer, CloudWatch và AWS Free Tier API)
 
-- **Free Tier:** tài khoản vẫn hưởng mức always-free. Tháng 11 tính đến 25/11: Lambda ≈ 8.200/400.000 GB-giây và 273/1 triệu request, SQS ≈ 178.000/1 triệu request, CloudWatch alarm 0,37/10. Cột "Có always-free" đúng với tài khoản này.
-- **Thời gian chạy Lambda** (CloudWatch `Duration`, 14 ngày, traffic test của nhóm): `ai` 248 lượt, TB 2,7 s, p95 9,7 s; `worker` 73 lượt, TB 4,6 s, p95 14,2 s; `webhook` 50 lượt, TB 1,0 s, p95 3,0 s. `ai` và `worker` nằm trong mức 5 s đã nhập vào Calculator. `webhook` chạy lâu gấp đôi mức 0,5 s giả định, nên dòng này lên khoảng 0,06 USD khi không có Free Tier; tổng gần như không đổi. Mẫu nhỏ và là traffic test, chưa phải tải thật.
-- **Chi phí thật, tài khoản dev:** AWS Budgets ghi nhận ≈ 0,09 USD cho tháng 11 đến 25/11, dự báo cả tháng ≈ 0,10 USD (không gồm Bedrock).
-- **Chi phí thật, tài khoản chạy Bedrock** (Cost Explorer, 01–25/11): tổng **3,93 USD**, gồm 3,57 USD Bedrock và 0,36 USD thuế (≈ 10%).
-  - Qwen3 32B: 11,8 triệu token vào, 0,94 triệu token ra = 2,40 USD.
+- **Free Tier:** tài khoản dev vẫn hưởng mức always-free. Tháng 11 tính đến 29/11 (Free Tier API): Lambda ≈ 9.700/400.000 GB-giây và 592/1 triệu request, SQS ≈ 307.000/1 triệu request, CloudWatch alarm 0,64/10. Cột "Có always-free" đúng với tài khoản này.
+- **Thời gian chạy Lambda** (CloudWatch `Duration`, 14 ngày từ 12/11 đến 25/11, traffic test của nhóm): `ai` 248 lượt, TB 2,7 s, p95 9,7 s; `worker` 73 lượt, TB 4,6 s, p95 14,2 s; `webhook` 50 lượt, TB 1,0 s, p95 3,0 s. `ai` và `worker` nằm trong mức 5 s đã nhập vào Calculator. `webhook` chạy lâu gấp đôi mức 0,5 s giả định, nên dòng này lên khoảng 0,06 USD khi không có Free Tier; tổng gần như không đổi. Mẫu nhỏ và là traffic test, chưa phải tải thật.
+- **Chi phí thật, tài khoản dev:** Cost Explorer ghi nhận ≈ 0,09 USD usage cho 01–25/11 (≈ 0,14 USD đến 29/11), không gồm Bedrock. Khoản này được credit của tài khoản trừ hết, nên số phải trả là 0 USD.
+- **Chi phí thật, tài khoản chạy Bedrock** (Cost Explorer, 01–25/11): tổng **3,96 USD**, gồm 3,59 USD Bedrock, 0,36 USD thuế (≈ 10%) và 0,01 USD phí API Cost Explorer. Lần kiểm 25/11 ra 3,93 USD; kiểm lại 29/11 cho cùng khung ngày thì cao hơn, vì một phần usage của ngày 25/11 được ghi nhận sau lần kiểm đầu.
+  - Qwen3 32B: 11,8 triệu token vào, 0,95 triệu token ra = 2,41 USD.
   - gpt-oss-120b (dự phòng): 2,5 triệu token vào, 0,44 triệu token ra = 0,66 USD.
-  - Guardrails: 3.266 text unit, tính theo dòng `ContentPolicyUnitsConsumed` (0,15 USD / 1.000 unit) = 0,49 USD. Dự toán dùng đúng dòng giá này.
+  - Guardrails: 3.288 text unit, tính theo dòng `ContentPolicyUnitsConsumed` (0,15 USD / 1.000 unit) = 0,49 USD. Dự toán dùng đúng dòng giá này.
   - Gemma 3 12B (chạy benchmark G1): 0,02 USD.
   - Phần lớn số lượt này là các lần chạy eval và test của nhóm, không phải người dùng thật.
 - **Thuế:** hoá đơn có thêm ≈ 10% thuế mà bảng dự toán ở trên chưa tính (Pricing Calculator cũng không tính thuế).
@@ -193,6 +193,6 @@ Giả định tải: **3.000 lượt kiểm tra/tháng**, văn bản và ảnh, 
 | Prompt injection trong tin chuyển tiếp | Kết luận bị thao túng | Bedrock Guardrails `PROMPT_ATTACK`; phát hiện injection thì mức tối thiểu là `UNSURE`; output LLM chỉ đi qua template | Đã cài |
 | Độ trễ và cold start | Trả lời chậm hơn mục tiêu 15 giây | Gom tin trên SQS; nạp model sẵn ở pha INIT của Lambda; làm nóng trước demo | Văn bản p95 3,5 giây (warm). **Ảnh đầu-cuối p95 17,0 giây, vượt 15 giây**; AI lead chấp nhận tới khoảng 30 giây. Init cold start của `ai` p50 6,2 giây |
 | Chi phí tăng vọt do spam | Vượt ngân sách | Rate limit theo người dùng, kill switch, giới hạn concurrency SQS, alarm DLQ | AWS Budgets 50 USD/tháng, email cảnh báo khi chi phí thực vượt 10, 25, 40 và 50 USD (mức 10 và 25 USD thêm ngày 25/11/2026 cho khớp sơ đồ) |
-| Dữ liệu cá nhân và sự đồng ý | Không tuân thủ pháp luật | Đồng ý chủ động và được lưu lại; lệnh rút đồng ý và xoá dữ liệu; che PII trước mọi lời gọi ra ngoài; không lưu nội dung gốc; TTL 30 ngày. Thiết kế đối chiếu Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Quốc hội) và Nghị định 356/2025/NĐ-CP (Chính phủ); đây là ánh xạ thiết kế, không phải tư vấn pháp lý | |
+| Dữ liệu cá nhân và sự đồng ý | Không tuân thủ pháp luật | Đồng ý chủ động và được lưu lại; lệnh rút đồng ý và xoá dữ liệu; che PII trước mọi lời gọi ra ngoài; không lưu nội dung gốc; TTL 30 ngày. Thiết kế đối chiếu Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Quốc hội, [vanban.chinhphu.vn](https://vanban.chinhphu.vn/?pageid=27160&docid=214590&classid=1&typegroupid=3)) và Nghị định 356/2025/NĐ-CP (Chính phủ, [vanban.chinhphu.vn](https://vanban.chinhphu.vn/?pageid=27160&docid=216387)); đây là ánh xạ thiết kế, không phải tư vấn pháp lý | |
 | Model Bedrock không có ở region | Judge không chạy được | Sydney có model in-region; dự phòng Jakarta (`ap-southeast-3`); đổi model chỉ cần sửa `ai/config/models.yaml` | Chưa phải dùng |
 | Nhân lực (thi cử, nhóm 4 người) | Trễ mốc | Làm theo cặp, cắt scope sớm (voice, VLM, multi-turn, Mini App), có sẵn thứ tự cắt tiếp nếu trễ | Đã cắt scope ở kế hoạch v3 |

@@ -160,15 +160,15 @@ Load assumption: **3,000 checks/month**, text and images, no voice. Non-Bedrock 
 - Per check, LLM tokens only: ≈ 0.000792 USD (≈ 20 VND), well under the 0.005 USD target.
 - The 2,250 LLM calls assume 25% of checks are answered by the rules fast path or cache. This ratio is **not verified**: the eval set is almost all scams and hard cases. If every check calls the LLM, Bedrock is ≈ 2.7 USD/month.
 
-**Checked against real numbers** (25/11/2026, team dev account, free APIs only)
+**Checked against real numbers** (25/11/2026, rechecked 29/11/2026 with Cost Explorer, CloudWatch and the AWS Free Tier API)
 
-- **Free Tier:** the account still gets the always-free tiers. November up to 25/11: Lambda ≈ 8,200/400,000 GB-seconds and 273/1M requests, SQS ≈ 178,000/1M requests, CloudWatch alarms 0.37/10. The "With always-free" column holds for this account.
-- **Lambda durations** (CloudWatch `Duration`, 14 days, team test traffic): `ai` 248 invocations, avg 2.7 s, p95 9.7 s; `worker` 73, avg 4.6 s, p95 14.2 s; `webhook` 50, avg 1.0 s, p95 3.0 s. `ai` and `worker` fit within the 5 s entered in the Calculator. `webhook` runs twice the assumed 0.5 s, so that line becomes about 0.06 USD without Free Tier; the total barely moves. Small sample of test traffic, not real load.
-- **Actual spend, dev account:** AWS Budgets shows ≈ 0.09 USD for November up to 25/11, forecast ≈ 0.10 USD for the month (Bedrock not included).
-- **Actual spend, Bedrock account** (Cost Explorer, 01–25/11): **3.93 USD** in total, of which 3.57 USD is Bedrock and 0.36 USD is tax (≈ 10%).
-  - Qwen3 32B: 11.8M input tokens, 0.94M output tokens = 2.40 USD.
+- **Free Tier:** the dev account still gets the always-free tiers. November up to 29/11 (Free Tier API): Lambda ≈ 9,700/400,000 GB-seconds and 592/1M requests, SQS ≈ 307,000/1M requests, CloudWatch alarms 0.64/10. The "With always-free" column holds for this account.
+- **Lambda durations** (CloudWatch `Duration`, 14 days from 12/11 to 25/11, team test traffic): `ai` 248 invocations, avg 2.7 s, p95 9.7 s; `worker` 73, avg 4.6 s, p95 14.2 s; `webhook` 50, avg 1.0 s, p95 3.0 s. `ai` and `worker` fit within the 5 s entered in the Calculator. `webhook` runs twice the assumed 0.5 s, so that line becomes about 0.06 USD without Free Tier; the total barely moves. Small sample of test traffic, not real load.
+- **Actual spend, dev account:** Cost Explorer shows ≈ 0.09 USD of usage for 01–25/11 (≈ 0.14 USD up to 29/11), Bedrock not included. Account credits cover all of it, so the amount payable is 0 USD.
+- **Actual spend, Bedrock account** (Cost Explorer, 01–25/11): **3.96 USD** in total: 3.59 USD Bedrock, 0.36 USD tax (≈ 10%) and 0.01 USD in Cost Explorer API fees. The 25/11 check showed 3.93 USD; the 29/11 recheck for the same dates is higher because part of the 25/11 usage was recorded after the first check.
+  - Qwen3 32B: 11.8M input tokens, 0.95M output tokens = 2.41 USD.
   - gpt-oss-120b (fallback): 2.5M input tokens, 0.44M output tokens = 0.66 USD.
-  - Guardrails: 3,266 text units billed as `ContentPolicyUnitsConsumed` (0.15 USD per 1,000 units) = 0.49 USD. The estimate uses this same price line.
+  - Guardrails: 3,288 text units billed as `ContentPolicyUnitsConsumed` (0.15 USD per 1,000 units) = 0.49 USD. The estimate uses this same price line.
   - Gemma 3 12B (G1 benchmark): 0.02 USD.
   - Most of these calls are the team's eval and test runs, not real users.
 - **Tax:** the bill adds ≈ 10% tax that the estimate above does not include (the Pricing Calculator does not include tax either).
@@ -193,6 +193,6 @@ Load assumption: **3,000 checks/month**, text and images, no voice. Non-Bedrock 
 | Prompt injection inside forwarded text | Manipulated verdict | Bedrock Guardrails `PROMPT_ATTACK`; detected injection raises the minimum level to `UNSURE`; LLM output is rendered through templates only | Implemented |
 | Latency and cold start | Answer later than the 15 s target | Grouping on SQS; models preloaded during Lambda INIT; warm-up before the demo | Text p95 3.5 s (warm). **Image end-to-end p95 17.0 s, above 15 s**; accepted up to ~30 s by the AI lead. `ai` cold-start init p50 6.2 s |
 | Cost spike from spam | Budget overrun | Per-user rate limit, kill switch, SQS concurrency cap, DLQ alarm | AWS Budgets 50 USD/month, email alerts when actual spend passes 10, 25, 40 and 50 USD (the 10 and 25 USD levels were added on 25/11/2026 to match the diagram) |
-| Personal data and consent | Legal non-compliance | Explicit, recorded consent; withdraw and delete commands; PII masked before any external call; no original content stored; 30-day TTL. Designed against Law 91/2025/QH15 on Personal Data Protection (National Assembly) and Decree 356/2025/NĐ-CP (Government) – a design mapping, not legal advice | |
+| Personal data and consent | Legal non-compliance | Explicit, recorded consent; withdraw and delete commands; PII masked before any external call; no original content stored; 30-day TTL. Designed against Law 91/2025/QH15 on Personal Data Protection (National Assembly, [vanban.chinhphu.vn](https://vanban.chinhphu.vn/?pageid=27160&docid=214590&classid=1&typegroupid=3)) and Decree 356/2025/NĐ-CP (Government, [vanban.chinhphu.vn](https://vanban.chinhphu.vn/?pageid=27160&docid=216387)) – a design mapping, not legal advice | |
 | Bedrock model availability by region | Judge unavailable | Sydney has the models in-region; fallback to Jakarta (`ap-southeast-3`) or switching model only changes `ai/config/models.yaml` | Not needed so far |
 | Team capacity (exams, 4 people) | Missed milestones | Pairing, early scope cut (voice, VLM, multi-turn, Mini App), predefined cut order if late | Scope cut applied in v3 of the plan |

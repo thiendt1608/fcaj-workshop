@@ -136,7 +136,7 @@ Clean up afterwards:
 ```bash
 aws lambda delete-function-concurrency --function-name askfirst-$STAGE-ai
 aws sqs purge-queue --queue-url "$DLQ_URL"
-sam deploy ...   # puts VisibilityTimeout back to 720
+aws sqs set-queue-attributes --queue-url "$QUEUE_URL" --attributes VisibilityTimeout=720   # back to the template value
 ```
 
 {{% notice warning %}}
@@ -178,4 +178,4 @@ AWS_PROFILE=<your-bedrock-profile> uv run --with "botocore[crt]" python ../eval/
 
 About 3.5 s of the image end-to-end time is the 3-second SQS debounce (`DelaySeconds = 3` on `AnalyzeJob`) plus polling. The image target was relaxed to about 30 seconds because replies are asynchronous (`docs/decisions/ADR-003-ocr-rapidocr.md`). See 5.10 for the cold-start lessons.
 
-![Cold-start query result (2 weeks): 21 cold starts, p50 6.4 s, p95 8.6 s, max 8.9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)
+![Cold-start query result for the 2 weeks to 25/11 (a different window from the table above, which covers the 30 days to 24/11): 21 cold starts, p50 6.4 s, p95 8.6 s, max 8.9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)

@@ -17,7 +17,7 @@ This page shows the monitoring that the stack actually has today and how to look
 | Alarm `askfirst-<stage>-jobs-dlq-not-empty` | Yes | `JobsDlqAlarm` in `infra/template.yaml` |
 | SNS email for the alarm | Optional | parameter `AlarmTopicArn`; the topic is not created by the stack |
 | CloudWatch dashboard | **No** | |
-| AWS Budgets (10, 25, 50 USD) | Yes, on the account | created by hand (task BE-01), see `infra/README.md` |
+| AWS Budgets (10, 25, 40, 50 USD) | Yes, on the account | created by hand (task BE-01), see `infra/README.md` |
 
 #### 5.7.1 CloudWatch Logs
 
@@ -80,7 +80,7 @@ filter @message like /ai_invoke/
 | limit 50
 ```
 
-![Cold-start query result on the ai log group (2 weeks): 21 cold starts, p50 6.4 s, p95 8.6 s, max 8.9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)
+![Cold-start query result on the ai log group for the 2 weeks to 25/11 (the table in 5.6 covers the 30 days to 24/11, hence the different numbers): 21 cold starts, p50 6.4 s, p95 8.6 s, max 8.9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)
 
 #### 5.7.3 Built-in metrics
 
@@ -113,8 +113,15 @@ Without `AlarmTopicArn` the alarm still changes state but notifies nobody. The s
 ```bash
 TOPIC_ARN=$(aws sns create-topic --name askfirst-dev-alarms --query TopicArn --output text)
 aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol email --notification-endpoint <your-email>
-# confirm the subscription from the email AWS sends you, then:
-sam deploy --parameter-overrides Stage=dev AlarmTopicArn="$TOPIC_ARN" ...   # keep your other overrides
+# confirm the subscription from the email AWS sends you, then redeploy with the full parameter set from step 5 of 5.4:
+cd infra
+sam deploy --parameter-overrides \
+  Stage="$STAGE" \
+  TelegramBotToken="$TELEGRAM_BOT_TOKEN" \
+  TelegramBotUsername="<BOT_USERNAME>" \
+  AiImageUri="$AI_IMAGE_URI" \
+  AlarmTopicArn="$TOPIC_ARN"
+cd ..
 ```
 
 The team's dev stack attached the topic `askfirst-dev-alarms` on 25/11/2026 (only the `AlarmTopicArn` parameter changed; the change set modified only `JobsDlqAlarm`). To test the email without breaking a job, force the alarm into `ALARM`; it returns to `OK` at the next evaluation:

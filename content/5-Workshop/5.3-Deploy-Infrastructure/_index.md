@@ -154,7 +154,7 @@ The webhook itself is checked in 5.5, after the bot token and webhook secret are
 | Symptom | Cause and fix |
 |---|---|
 | Deploy fails on `POLICY_SHA256` / parameter not found | Step 3 was skipped or used another Region. Create `/askfirst/dev/config/policy_sha256` in `ap-southeast-1` and deploy again. |
-| Stack is in `ROLLBACK_COMPLETE` after the first deploy | CloudFormation cannot update it. Run `sam delete --stack-name askfirst-dev`, fix the cause, deploy again. |
+| Stack is in `ROLLBACK_COMPLETE` after the first deploy | CloudFormation cannot update it. Run `sam delete --stack-name askfirst-dev --region ap-southeast-1`, fix the cause, deploy again. |
 | `S3 Bucket already exists` | Bucket names are global; the name contains your account ID, so check that you are deploying to the right account (`aws sts get-caller-identity`). |
 | `AccessDenied` on IAM actions | The deploying identity is missing permissions from 5.2. |
 

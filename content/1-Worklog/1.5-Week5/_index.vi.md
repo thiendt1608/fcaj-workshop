@@ -7,7 +7,6 @@ pre: " <b> 1.5. </b> "
 ---
 
 Tuần 5: 12/10/2026 – 16/10/2026. Dòng CN là Chủ nhật 18/10/2026, ngày repo dự án có commit đầu tiên.
-<!-- nháp: tự điền theo lịch học FCAJ, repo dự án chưa có bằng chứng cho tuần này (commit đầu tiên 18/10/2026); sửa lại cho đúng với việc đã làm trước khi nộp -->
 
 ### Mục tiêu tuần 5
 

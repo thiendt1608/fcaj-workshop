@@ -17,7 +17,7 @@ Trang này mô tả đúng phần giám sát stack đang có và cách xem. Ph�
 | Alarm `askfirst-<stage>-jobs-dlq-not-empty` | Có | `JobsDlqAlarm` trong `infra/template.yaml` |
 | Email SNS cho alarm | Tuỳ chọn | tham số `AlarmTopicArn`; stack không tạo topic |
 | CloudWatch dashboard | **Chưa** | |
-| AWS Budgets (10, 25, 50 USD) | Có, ở mức tài khoản | tạo tay (task BE-01), xem `infra/README.md` |
+| AWS Budgets (10, 25, 40, 50 USD) | Có, ở mức tài khoản | tạo tay (task BE-01), xem `infra/README.md` |
 
 #### 5.7.1 CloudWatch Logs
 
@@ -80,7 +80,7 @@ filter @message like /ai_invoke/
 | limit 50
 ```
 
-![Kết quả truy vấn cold start trên log group ai (2 tuần): 21 lần, p50 6,4 s, p95 8,6 s, max 8,9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)
+![Kết quả truy vấn cold start trên log group ai trong 2 tuần tới 25/11 (bảng ở 5.6 tính 30 ngày tới 24/11 nên số khác): 21 lần, p50 6,4 s, p95 8,6 s, max 8,9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)
 
 #### 5.7.3 Metric có sẵn
 
@@ -113,8 +113,15 @@ Không truyền `AlarmTopicArn` thì alarm vẫn đổi trạng thái nhưng kh�
 ```bash
 TOPIC_ARN=$(aws sns create-topic --name askfirst-dev-alarms --query TopicArn --output text)
 aws sns subscribe --topic-arn "$TOPIC_ARN" --protocol email --notification-endpoint <your-email>
-# xác nhận subscription trong email AWS gửi, rồi:
-sam deploy --parameter-overrides Stage=dev AlarmTopicArn="$TOPIC_ARN" ...   # giữ các override khác
+# xác nhận subscription trong email AWS gửi, rồi deploy lại với đủ tham số như bước 5 của 5.4:
+cd infra
+sam deploy --parameter-overrides \
+  Stage="$STAGE" \
+  TelegramBotToken="$TELEGRAM_BOT_TOKEN" \
+  TelegramBotUsername="<BOT_USERNAME>" \
+  AiImageUri="$AI_IMAGE_URI" \
+  AlarmTopicArn="$TOPIC_ARN"
+cd ..
 ```
 
 Stack dev của nhóm đã gắn topic `askfirst-dev-alarms` ngày 25/11/2026 (chỉ đổi tham số `AlarmTopicArn`, change set chỉ sửa `JobsDlqAlarm`). Muốn thử email mà không cần làm hỏng job, ép alarm sang `ALARM`; lần đánh giá kế tiếp alarm tự về `OK`:

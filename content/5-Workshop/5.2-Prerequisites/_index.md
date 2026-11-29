@@ -18,7 +18,7 @@ You need an AWS account where you can create IAM roles. Use a **sandbox or dev a
 | `ap-southeast-2` (Sydney) | Amazon Bedrock models and the Guardrail only (`bedrock_region` in `ai/config/models.yaml`). Nothing is deployed there by SAM. |
 
 {{% notice tip %}}
-Create an **AWS Budgets** cost budget before you start. The team used alerts at 10, 25 and 50 USD (Billing and Cost Management → Budgets → Create budget).
+Create an **AWS Budgets** cost budget before you start. The team used alerts at 10, 25, 40 and 50 USD (Billing and Cost Management → Budgets → Create budget).
 {{% /notice %}}
 
 ![The team account's 50 USD Monthly budget with 4 alerts when actual cost passes 10, 25, 40 (80%) and 50 USD (100%)](/images/5-Workshop/5.2/budgets-alerts.jpg)
@@ -52,9 +52,9 @@ A JSON answer with an `output.message` field means the model is reachable. An `A
 
 The project repository does not ship a ready-made deploy policy. `infra/README.md` (§8.2) lists the minimum permission groups for the SAM stack:
 
-- **CloudFormation:** `cloudformation:*` on the stack `askfirst-dev`.
+- **CloudFormation:** `cloudformation:*` on the stacks `askfirst-dev`, `askfirst-github-oidc` (5.4) and `aws-sam-cli-managed-default` (created by SAM).
 - **Lambda:** `lambda:CreateFunction`, `lambda:DeleteFunction`, `lambda:UpdateFunction*`, `lambda:AddPermission`, `lambda:CreateFunctionUrlConfig`, `lambda:GetFunctionUrlConfig`.
-- **IAM:** `iam:CreateRole`, `iam:DeleteRole`, `iam:GetRole`, `iam:AttachRolePolicy`, `iam:DetachRolePolicy`, `iam:PutRolePolicy`, `iam:DeleteRolePolicy`, `iam:PassRole` (on the roles SAM creates for the functions).
+- **IAM:** `iam:CreateRole`, `iam:DeleteRole`, `iam:GetRole`, `iam:AttachRolePolicy`, `iam:DetachRolePolicy`, `iam:PutRolePolicy`, `iam:DeleteRolePolicy`, `iam:PassRole` (on the roles SAM creates for the functions and the `askfirst-github-ai-image` role of the OIDC stack).
 - **DynamoDB:** `dynamodb:CreateTable`, `dynamodb:DeleteTable`, `dynamodb:DescribeTable`, `dynamodb:UpdateTimeToLive`, `dynamodb:UpdateContinuousBackups`.
 - **SQS:** `sqs:CreateQueue`, `sqs:DeleteQueue`, `sqs:GetQueueAttributes`, `sqs:SetQueueAttributes`.
 - **S3:** `s3:CreateBucket`, `s3:DeleteBucket`, `s3:PutBucketPublicAccessBlock`, `s3:PutEncryptionConfiguration`, `s3:PutLifecycleConfiguration`, `s3:PutObject`, `s3:DeleteObject`.

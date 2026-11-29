@@ -24,7 +24,7 @@ export AWS_REGION=ap-southeast-1
 Stop Telegram from sending updates to the Function URL before the function is deleted:
 
 ```bash
-python scripts/set_webhook.py --delete   # reads TELEGRAM_BOT_TOKEN from the environment or .env
+python3 scripts/set_webhook.py --delete   # reads TELEGRAM_BOT_TOKEN from the environment or .env
 ```
 
 Check: the script prints a successful `deleteWebhook` result, and the bot's `getWebhookInfo` shows an empty `url`.
@@ -80,7 +80,7 @@ aws iam delete-role-policy --role-name <AI_LAMBDA_ROLE> --policy-name assume-bed
 Then delete the stack:
 
 ```bash
-sam delete --stack-name askfirst-$STAGE
+sam delete --stack-name askfirst-$STAGE --region "$AWS_REGION"
 ```
 
 Answer `y` when SAM asks to delete the stack and its artifacts. This removes the Lambda functions `webhook`, `worker`, `worker-dlq` and `ai`, the DynamoDB table, both SQS queues, the bucket, the alarm, the SSM parameters created by the stack, and this stack's deploy artifacts in the `aws-sam-cli-managed-default` bucket.
@@ -118,7 +118,7 @@ Also check these:
 
 #### Step 7: Clean up outside the team account
 
-These items are not covered by PR #186.
+The guide in `infra/README.md` does not cover these items.
 
 - **Cross-account Bedrock role** (only if you followed `infra/README.md`, section 8.4). Run these with a profile for the account that holds Bedrock, not the team account:
 

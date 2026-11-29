@@ -36,7 +36,7 @@ Sơ đồ đi theo một lượt kiểm tra từ đầu đến cuối. Số th�
 | 7 | `ai` tải ảnh từ Telegram thẳng vào RAM, dùng bot token đọc từ **SSM Parameter Store**. |
 | 8 | Khi cold start, `ai` tải lười trọng số model (OCR, embedder) và index của knowledge base từ **S3** về `/tmp`, kiểm SHA-256 trước khi dùng. |
 | 9 | `ai` chỉ đọc/ghi các item cache (`CACHE#`, `URL#`) trong DynamoDB. Cùng một nội dung được kiểm lại trong 24 giờ sẽ trả từ cache. |
-| 10–12 | Pipeline chạy Normalize → Extract (OCR) → Mask PII → Signals (luật + URL intel) → Retrieve (RAG) → Guard → Judge → Fuse → Respond. **Bedrock Guardrails** kiểm tra prompt attack, sau đó **Bedrock** (Qwen3 32B ở Sydney, leo thang lên gpt-oss-120b khi chưa chắc) đánh giá văn bản **đã mask**. Nếu bộ luật đã đủ chắc thì bỏ qua LLM. |
+| 10–12 | Pipeline chạy Normalize → Extract (OCR) → Mask PII → Signals (luật + URL intel) → Retrieve (RAG) → Guard → Judge → Fuse → Respond. **Bedrock Guardrails** kiểm tra prompt attack, sau đó **Bedrock** (Qwen3 32B ở Sydney, leo thang lên gpt-oss-120b khi chưa chắc) đánh giá văn bản **đã mask**. Link rút gọn (bit.ly…) được mở thử để lấy địa chỉ đích, có chặn SSRF và cache 24 giờ. Nếu bộ luật đã đủ chắc thì bỏ qua LLM. |
 | 13–15 | `worker` sửa tin "⏳" thành kết quả. Nếu kết luận nguy hiểm và có người thân đã liên kết, `worker` gửi cảnh báo cho người thân kèm nút "Tôi đã liên hệ". |
 | 16–17 | `worker` ghi bản ghi `CHECK#` (chỉ metadata, TTL 30 ngày) và có thể đặt job nhắc lại sau 15 phút trên SQS. Job lỗi 5 lần sẽ vào **DLQ**; một Lambda nhỏ `worker-dlq` báo người dùng là bot đang bận, và **CloudWatch alarm** chuyển sang trạng thái ALARM. |
 

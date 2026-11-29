@@ -136,7 +136,7 @@ Dọn lại sau khi thử:
 ```bash
 aws lambda delete-function-concurrency --function-name askfirst-$STAGE-ai
 aws sqs purge-queue --queue-url "$DLQ_URL"
-sam deploy ...   # trả VisibilityTimeout về 720
+aws sqs set-queue-attributes --queue-url "$QUEUE_URL" --attributes VisibilityTimeout=720   # trả về giá trị trong template
 ```
 
 {{% notice warning %}}
@@ -178,4 +178,4 @@ AWS_PROFILE=<your-bedrock-profile> uv run --with "botocore[crt]" python ../eval/
 
 Khoảng 3,5 s trong thời gian đầu-cuối của ảnh là debounce 3 giây của SQS (`DelaySeconds = 3` trên `AnalyzeJob`) cộng thời gian poll. Mốc cho ảnh được nới lên khoảng 30 giây vì bot trả lời bất đồng bộ (`docs/decisions/ADR-003-ocr-rapidocr.md`). Bài học về cold start ở mục 5.10.
 
-![Kết quả truy vấn cold start (2 tuần): 21 lần, p50 6,4 s, p95 8,6 s, max 8,9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)
+![Kết quả truy vấn cold start trong 2 tuần tới 25/11 (khung thời gian khác bảng trên, vốn tính 30 ngày tới 24/11): 21 lần, p50 6,4 s, p95 8,6 s, max 8,9 s](/images/5-Workshop/5.7/logs-insights-cold-start.jpg)
