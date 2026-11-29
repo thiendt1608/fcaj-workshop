@@ -15,7 +15,6 @@ Demo đi theo luồng đã kiểm ở 5.6:
 1. Gửi một tin nhắn văn bản nghi lừa đảo cho bot và nhận kết luận kèm các dấu hiệu cảnh báo.
 2. Gửi ảnh chụp một tin lừa đảo và nhận kết luận sau bước OCR.
 3. Gửi một tin bình thường và thấy bot không báo nhầm.
-4. Mở trace trên CloudWatch Logs (`ai_invoke` ở worker, `trace_id` khớp ở `ai`) và item lượt kiểm tra trong DynamoDB, nơi lưu kết quả nhưng không lưu nội dung tin nhắn.
 
 #### 5.10.2 Bài học
 

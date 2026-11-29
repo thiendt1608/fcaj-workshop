@@ -15,7 +15,6 @@ The demo follows the flow tested in 5.6:
 1. Send a suspected scam text message to the bot and receive the verdict with its warning signs.
 2. Send a screenshot of a scam message and receive the verdict after OCR.
 3. Send a normal message and see that the bot does not raise a false alarm.
-4. Show the trace in CloudWatch Logs (`ai_invoke` in the worker, the matching `trace_id` in `ai`) and the check item in DynamoDB, which stores the result but not the message text.
 
 #### 5.10.2 Lessons learned
 
